@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k=0 时右侧两份 Fin 0 为空，留下三名参与者和九件物品。",
+      "clause": "family-and-dimensions",
+      "conclusion": "所量化的是一个覆盖所有尺寸的族，且两个维数之差恒为六。显式性由固定解答给出的逐项公式见证。Prop 本身将族表述为存在量词。",
+      "definitions": "Target 第 5–8 行的索引是 Fin 3 ⊕ Fin k 和 Fin 9 ⊕ Fin k。有限和类型的基数分别是 k+3 和 k+9。标签的双射重标记保留所有条件。",
+      "dependencies": "有限和类型基数可加，Fin t 的基数为 t。显式见证见固定 weight 和归档 Solution 第 7–9 行。",
+      "hypotheses": "n≥3 和 m=n+6 通过 k 与这两个有限类型实现。w 在每个 k 同时给出每名参与者对每件物品的权重。",
+      "nonvacuity": "左侧的 Fin 3 和 Fin 9 对每个 k 都非空，且 k=0 已在量词域内。",
+      "quantifiers": "存在整个依赖于 k 的权重函数 w 和一个正自然数 C，随后对每个自然数 k 要求该尺寸的全部条件。每个原题整数 n≥3 唯一对应 k=n−3。",
+      "scope_and_credit": "README 第 5 行句首与 Target 第 41–44 行。Wu、Hou、Dong 第 6 节第 4 项末分支要求一个余量六实例族。 https://arxiv.org/pdf/2612.14349v1#page=8 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L48-L57",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0、1、2 对应 n=3、4、5。k=1 只有一件额外物品，k=2 有两件。",
+      "clause": "four-and-five",
+      "conclusion": "两个原文强调的尺寸是全称定理的实例，沿用同一构造和同一常数。",
+      "definitions": "以 n=k+3、m=k+9 换算，k=1 对应 (4,10)，k=2 对应 (5,11)。",
+      "dependencies": "尺寸换算只用自然数算术。固定族定理对任意 k 给出上界与取等分配。",
+      "hypotheses": "这两个实例仍须同时满足线性权重、排序、秩和完整分配的分数上界。",
+      "nonvacuity": "固定构造在 k=1 和 k=2 时的最大权重分别为 450 和 676，并分别有明示的完整分配取得 78/79。",
+      "quantifiers": "全称量词 ∀ k : ℕ 允许在同一个 w 与 C 下取 k=1 和 k=2。",
+      "scope_and_credit": "README 第 5 行第二句与 Target 第 43–44 行。第 8 页原句在末尾逐名列出 n=4,5。 https://arxiv.org/pdf/2612.14349v1#page=8 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L519-L549 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L756-L772",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空物品束的值为零，单件物品束的值恰为对应权重。",
+      "clause": "additive-values",
+      "conclusion": "目标的估值是原题的严格正整数可加赋值。每个这样的赋值也可由单件物品的值还原。",
+      "definitions": "w i g 是自然数，Target 第 45 行使其为正，因而对应严格正整数。surplusSixValue 对束内每件物品恰求和一次。",
+      "dependencies": "自然数有限求和及对不相交并集的求和公式。比值和矩阵分别使用自然数到有理数和实数的标准嵌入。",
+      "hypotheses": "Finset 表示集合。两个不相交物品束的并集之和等于两束之和，空和为零。",
+      "nonvacuity": "实际物品非空，固定构造例如在 k=0 给 D 的第 8 号物品权重 55。",
+      "quantifiers": "每个 k 的权重定义在所有有标号的参与者与物品上。每个参与者 i 对每个有限物品束都有一个值。",
+      "scope_and_credit": "README 第 13 行首句与 Target 第 14–16 行。论文第 3 页第 2 节给出正可加定义，第 6 页定理 5 明定正整数情形。 https://arxiv.org/pdf/2612.14349v1#page=3 https://arxiv.org/pdf/2612.14349v1#page=6",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 时 m=9，固定最大权重为 55。k≥1 时固定最大值为 225(k+1)+k−1，小于 226(k+1)。",
+      "clause": "uniform-linear-weights",
+      "conclusion": "一个与 n 无关的正常数给出全部规模的线性界。每行 m 个互异正整数的最大值至少为 m，所以线性增长阶可达到且最低。",
+      "definitions": "0 < w k i g ≤ C(k+9) 以 m=k+9 写成统一的正整数条目上界 Cm。逐项界等价于整个有限矩阵的最大条目界。",
+      "dependencies": "有限非空集合取最大值、自然数乘法单调性和固定定理的最大权重界。",
+      "hypotheses": "若将 O(m) 按最终上界解释，可以把常数向上取整为正整数，再扩大它以覆盖有限多个较小尺寸。每个尺寸的最大权重有限，且 m≥9。",
+      "nonvacuity": "因为 k+1≤k+9，归档解答从固定定理的严格上界推出所有条目均不超过 226m，统一取 C=226。",
+      "quantifiers": "C 与完整族 w 在 ∀ k 之前一次选定。第 45 行对每个规模、每名参与者和每件物品同时给出界。",
+      "scope_and_credit": "README 第 5 行末句与 Target 第 42–45 行。论文第 8 页指定 O(m)，第 6 页说明严格正整数排序的 m 下界。226 来自固定构造。 https://arxiv.org/pdf/2612.14349v1#page=6 https://arxiv.org/pdf/2612.14349v1#page=8 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L519-L549",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一参与者无需与自身反序。k≤1 时没有两名不同的附加参与者，基础行间及存在的跨类反序仍需满足。",
+      "clause": "strict-distinct-rankings",
+      "conclusion": "行内严格性与任意两行排序不同均得到完整编码。",
+      "definitions": "行内单射排除权重相等的不同物品，权重的 < 诱导严格全序。两个严格全序若不相同，存在一对物品在两序中的方向相反。反向比较也直接见证两序不同。",
+      "dependencies": "自然数严格全序和有限索引。固定构造对基础行的反序在旧物品上取证，附加参与者之间用各自的附加物品。",
+      "hypotheses": "排序由每位参与者对全部物品的单件权重诱导。两条严格不等式已保证见证物品不同。",
+      "nonvacuity": "固定构造在旧物品 0 和 4 上有 A 的 8<10 与 B 的 14<15，方向相反。两名附加参与者各自给自己的附加物品比对方的附加物品更高的权重。",
+      "quantifiers": "第 46 行检查每一行。第 47 行检查任意不同的有序参与者对，并允许为每一对另选两件物品。",
+      "scope_and_credit": "README 第 5 行排序短语与 Target 第 46–47 行。第 7 页原题共同条件及第 6 页定理 5 的 pairwise distinct strict rankings 支持这一读法。 https://arxiv.org/pdf/2612.14349v1#page=6 https://arxiv.org/pdf/2612.14349v1#page=7 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L597-L631",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k=0 为三行九列。k>0 的每个额外参与者也占独立的一行。",
+      "clause": "full-real-row-rank",
+      "conclusion": "冻结写法与初稿对同一逐项实矩阵取秩。排序和线性无关分别作为合取项要求。",
+      "definitions": "Matrix.of 把逐项强制转换到实数域的项按 i,g 放入矩阵。实矩阵的秩等于行空间维数，因此秩为 k+3 当且仅当全部行实线性无关。",
+      "dependencies": "有限维实线性代数及 Mathlib 的 Matrix.rank。固定定理在第 766 行给出秩条件，证明使用 real_rows_independent。",
+      "hypotheses": "矩阵系数域为 ℝ，维数为 (k+3) 乘 (k+9)。比较对象是行数 k+3。",
+      "nonvacuity": "按档案给出的 D、A、B、C 四行，未缩放的前四列行列式为 287。旧列可消去 D、A、B 的系数及所有 C 系数之和，再由各附加列消去对应 C 系数。",
+      "quantifiers": "每个 k 都有一个以该尺寸全体参与者为行、全体物品为列的矩阵，要求其秩等于参与者基数。",
+      "scope_and_credit": "README 第 5 行的秩短语与 Target 第 48–51 行。第 7 页提出共同的 full-rank 条件，第 6 页定理 5 明示 row rank n over R。 https://arxiv.org/pdf/2612.14349v1#page=6 https://arxiv.org/pdf/2612.14349v1#page=7 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L634-L692",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许把全部物品给同一名参与者。其他参与者的束为空。",
+      "clause": "complete-labelled-allocations",
+      "conclusion": "函数表示与论文的完整带标号划分一一对应。",
+      "definitions": "surplusSixBundle 取纤维 {g ∣ f g=i}。每件物品落入恰好一个纤维，反过来每个完整带标号划分也唯一确定所有者函数。",
+      "dependencies": "Finset.univ、filter 与有限集上的函数纤维。第 52 行用该所有者类型给出全称分数条件。",
+      "hypotheses": "有限物品集上的 f 是全函数。纤维可以为空。带标号的含义是各束以参与者 i 作索引。",
+      "nonvacuity": "参与者数至少为三，所以常值所有者函数即给出合法分配。固定族还给出一个达到上界的完整分配。",
+      "quantifiers": "所有者函数对每件物品给出唯一参与者。第 52 行量化任意这样的完整函数。",
+      "scope_and_credit": "README 第 13 行第二句与 Target 第 7–12 行。论文第 3 页定义 1 前列明 complete labelled partition 和 empty parts allowed。 https://arxiv.org/pdf/2612.14349v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许把一侧取空。当 S 的基数小于二时，每种切分均有空侧，基准为零。严格正权重下 S 含至少两件物品时，可取双非空切分而得正基准。",
+      "clause": "two-way-benchmark",
+      "conclusion": "surplusSixBenchmark 恰等于两束并集上的二路 maximin share。",
+      "definitions": "在并集 S 上，true 侧得到子集 T，false 侧得到 S∖T。每个 T⊆S 可延伸成全域布尔函数，S 外的标记被过滤，因此重复表示同一切分对最大值无影响。两侧都由观察者 i 估值。",
+      "dependencies": "有限布尔函数、并集和过滤、自然数最小值和非空有限上确界。",
+      "hypotheses": "布尔函数空间有限且含常值函数，Nat 上的 finset.sup 是该非空有限值集的最大值。定义可用于任意 i,j，分数定义处理对角项。",
+      "nonvacuity": "例如 k=0 的固定分配，B 对 A 的并集按 B 估值共 158，T={4,2,6} 价值 79，另一侧也是 79，故基准恰为 79。",
+      "quantifiers": "给定分配与有序对 (i,j)，对物品集到 Bool 的每个切分求两侧价值，再取两侧最小值的最大值。",
+      "scope_and_credit": "README 第 13 行末句及第 14–16 行公式与 Target 第 18–26 行。等式见论文第 3 页定义 1 前的二路 maximin share。 https://arxiv.org/pdf/2612.14349v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空自束与至少两件物品的对方束可给出分数零。空有效集合的约定也被保留。于本题尺寸，m>n 保证某束有至少两件物品，可与另一参与者构成正基准项。",
+      "clause": "ordered-pair-allocation-score",
+      "conclusion": "surplusSixAllocationScore 与论文的 ρ(v,A) 数值一致。有理计算嵌入实数后保留对正分母的除法、最小值和次序。",
+      "definitions": "有效项使用精确有理数比值并截于 1。所有有效项至多为 1，故加入值为 1 的无效项保留其最小值。有效集合为空时，全部项为 1，inf' 也取 1。",
+      "dependencies": "有限非空 inf'、有理数乘除与比较。对角见证由至少三个参与者提供。",
+      "hypotheses": "分母为正时才进入比值分支。对角及零基准项取 1。有限有序对集合至少含给出的 (inl 0,inl 0)，inf' 可取有限最小值。",
+      "nonvacuity": "固定分配中 B 对 A 的自束价值为 78，基准为 79，所以该配对的截断分数为 78/79。",
+      "quantifiers": "固定 k、权重和分配后，遍历全部参与者有序对。交换观察者会改变分子和基准的估值行。",
+      "scope_and_credit": "README 第 17 行首句与 Target 第 28–38 行。定义及零基准处理依据论文第 3 页定义 1 之后的 ρ(v,A)。 https://arxiv.org/pdf/2612.14349v1#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "分数等于 78/79 时满足要求。k=0、1、2 的分配和任意较大规模均由同一全称界涵盖。",
+      "clause": "optimal-factor-upper-bound",
+      "conclusion": "第 52 行精确陈述原题的最优因子上界。上游固定定理另给一个达到 78/79 的完整分配，因而该构造的最优值恰为 78/79。",
+      "definitions": "README 第 17 行末句定义最优因子为分配分数的最大值。分配集合有限且非空，故其最大值至多 c 当且仅当每个分配的分数都至多 c。",
+      "dependencies": "完整分配的有限非空性及有限最大值的序性质。固定解答第 17–19 行转用上游逐分配的 score_upper，取等分配见上游第 768 行。",
+      "hypotheses": "该全称界与同一规模的正权重、线性界、严格不同排序和实满行秩并列。比较是有理数上的含等号上界。",
+      "nonvacuity": "固定族的 取等分配 将旧物品掩码 266、192、53 分给 D、A、B，再各给一位附加参与者自己的附加物品。上游分数下界与全称上界合起来给出等号。",
+      "quantifiers": "在同一个已选定规模与估值下，对所有完整分配 f 要求分数至多 78/79。",
+      "scope_and_credit": "README 第 5 行上界短语与 Target 第 52 行。论文第 8 页给出端点，论文第 3 页定义 profile optimum。固定定理的等号贡献归于 Trureturing。 https://arxiv.org/pdf/2612.14349v1#page=3 https://arxiv.org/pdf/2612.14349v1#page=8 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L719-L772",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b8343237065af9f65134f4ec80959c4874f5977b293f0eae67ced94150f82e29",
+  "repository": "lean4human/L4H-20261214-124109-F247-LinearWeightsWithDistinctRankingsAtSurplusSix",
+  "reviewer_operation": "site-review-nA50PZgZcsO0KhLPsBX8l9rnNQx3pE8gfB8WwDPcFxQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结审查坐标为修订 4、提交 a19051a096b090340c536e18f06f315c66f8d540。review-envelope 的正文与 review-context 相同，登记问题号为 L4H-20261214-124109-F247-LinearWeightsWithDistinctRankingsAtSurplusSix。README 第 1、5、9、13–17 行逐字对应登记英文标题、陈述、来源和假设，第 31 行逐字对应登记中文陈述。README 第 21、23、25 行对应登记作者、定位和先前贡献。中英文登记字段及四条引用与归档 publication-request 相同。冻结 Target 的 UTF-8 字节含末尾换行，与登记 leanStatement 完全相同。SHA-256 为 28c5e28ecff82f891b9071287cc57fe290f83912246fd16144e842062b40364f。归档初稿与归档请求也逐字相同，其摘要为 6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e。初稿到冻结版的唯一差异是同一逐项实矩阵的秩由点记号改为显式的 _root_.Matrix.rank 与 Matrix.of。所有 proposal 引文均逐字连续命中冻结文件。\n\n归档论文 PDF、文本及 Trureturing 源的 SHA-256 分别与 source-identity 一致。核读 PDF 第 7、8 页，第 4 项原句合并排版断行并转录数学符号为 “Fourth, decide whether distinct full-rank strict rankings admit a uniform barrier below one with O(m) weights when m/n is bounded and r = ω(√m), whereas round-robin EF1 forces Ω(m²/n) weights as m/n → ∞ (Appendix B.3), or an explicit O(m)-weight surplus-6 family attaining at most 78/79 for all n ≥ 3, including n = 4, 5.” 它承接不同的严格排序与满行秩。第 4.2 节定理 5 明示正整数可加赋值及实数域行秩，第 2 节和定义 1 之后的 ρ(v,A)、ρ(v) 说明完整分配、零基准和最优分数。第 4 项首分支另问有界 m/n 和 r 增长快于 √m 时的统一障碍。冻结版本取末分支的恰好余量六，等价于论文的零填充 r=0。开放状态对应 arXiv 第一版 2026 年 12 月 9 日及登记的 open-as-of。 https://arxiv.org/pdf/2612.14349v1#page=3 https://arxiv.org/pdf/2612.14349v1#page=6 https://arxiv.org/pdf/2612.14349v1#page=7 https://arxiv.org/pdf/2612.14349v1#page=8\n\n论文首页署名 Haoyu Wu、Zhe Hou、Jin Song Dong，与 README 及登记一致。论文的定理 5 在 r=0 同时给出严格且不同的排序、满实数行秩和线性权重，但上界 490/491 大于 78/79。第 7 页推论 2 报告每个 n≥3 的余量六正整数可加实例有最优值 78/79，其克隆构造允许重复排序和线性相关行。第 10 页附录 B.1 重印 Paul Gölz 的 arXiv:2609.08954v1 第 3 节三人九物品矩阵与其精确最优值 78/79。其后两行是 (10,2,15,6,8,22,31,30,32) 与 (14,2,22,13,15,27,42,38,48)，与归档构造说明中的 A、B 一致。上游使用原 A、B 行名并按 k+1 缩放旧物品权重。Gölz 的归功限于三人近似反例和沿用的两行。 https://arxiv.org/pdf/2612.14349v1#page=1 https://arxiv.org/pdf/2612.14349v1#page=6 https://arxiv.org/pdf/2612.14349v1#page=7 https://arxiv.org/pdf/2612.14349v1#page=10 https://arxiv.org/pdf/2609.08954v1\n\nTrureturing 的固定修订为 e8bd6db8a211dcdeabcfcf3273bb7386c014808d。归档 Solution 第 1–11 行固定该修订，选择 weight 与 C=226。以 L=k+1 记上游第 48–57 行按行和物品索引给出的显式公式。旧物品权重以 L 缩放，A、B 对附加物品 dⱼ 取 j+1，D 取 224L+j，Cᵢ 在该基值上对自己的 dᵢ 再加 L。第 756–772 行的 surplus_six_family 同时陈述维数、正性、最大权重、严格且不同的排序、满实数行秩、每个完整分配的上界和一项取等分配。最大权重小于 226(k+1)，从而不超过 226m。第 413–432 行把余下分配归约到两个三人核心证书。第 719–754 行将正切分的交叉乘积不等式转为分数上界，并验证指定分配的分数下界。Prop 的存在式由这个显式公式见证。这里对归档适配和冻结矩阵写法只作静态语义核对。 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L48-L57 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L413-L435 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L719-L772\n\n格式以指定的 Daugherty Conjecture 6.2 request.json 为准。同目录回执给出 POST /api/v1/admin/problems/{id}/review 的 accepted 和 HTTP 200，随后状态为 submitted。本证据沿用该请求的冻结坐标、双语纯文字 reading、review_scope、逐字 clauses、逐条 audit 和实际代理披露字段。",
+  "source_digest": "3016aabd764cee97a1016da8e3cf365f1b67d3e201fa16c8b7f0b3c6faa03f78",
+  "target_id": "proposition"
+}
