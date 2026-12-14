@@ -45,6 +45,8 @@ def wishpool_target_prop : Prop :=
       (∀ i g, 0 < w k i g ∧ w k i g ≤ C * (k + 9)) ∧
       (∀ i, Function.Injective (w k i)) ∧
       (∀ i j, i ≠ j → ∃ g h, w k i g < w k i h ∧ w k j h < w k j g) ∧
-      ((fun i g => (w k i g : ℝ)) : Matrix (SurplusSixAgent k) (SurplusSixGood k) ℝ).rank =
+      _root_.Matrix.rank
+        (Matrix.of (fun i g => (w k i g : ℝ)) :
+          Matrix (SurplusSixAgent k) (SurplusSixGood k) ℝ) =
         Fintype.card (SurplusSixAgent k) ∧
       (∀ f : SurplusSixOwners k, surplusSixAllocationScore (w k) f ≤ (78 : ℚ) / 79)
