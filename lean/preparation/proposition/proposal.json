@@ -1,0 +1,137 @@
+{
+  "clauses": [
+    {
+      "excerpt": "one for each integer $n\\ge 3$, on $n$ agents and $m=n+6$ indivisible goods",
+      "id": "family-and-surplus",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (w : (k : ℕ) → SurplusSixWeights k) (C : ℕ), 0 < C ∧\n    ∀ k : ℕ,\n      (Fintype.card (SurplusSixAgent k) = k + 3 ∧ Fintype.card (SurplusSixGood k) = k + 9) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The same family must cover $n=4$ and $n=5$.",
+      "id": "small-sizes",
+      "lean_fragment": "    ∀ k : ℕ,\n      (Fintype.card (SurplusSixAgent k) = k + 3 ∧ Fintype.card (SurplusSixGood k) = k + 9) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For agent $i$, write $w_{ig}$ for the positive integer weight of good $g$ and $v_i(S)=\\sum_{g\\in S} w_{ig}$ for the value of a bundle.",
+      "id": "positive-additive-values",
+      "lean_fragment": "def surplusSixValue {k : ℕ} (w : SurplusSixWeights k) (i : SurplusSixAgent k)\n    (s : Finset (SurplusSixGood k)) : ℕ :=\n  ∑ g ∈ s, w i g",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum item weight must be $O(m)$ with a constant independent of $n$.",
+      "id": "uniform-linear-bound",
+      "lean_fragment": "  ∃ (w : (k : ℕ) → SurplusSixWeights k) (C : ℕ), 0 < C ∧\n    ∀ k : ℕ,\n      (Fintype.card (SurplusSixAgent k) = k + 3 ∧ Fintype.card (SurplusSixGood k) = k + 9) ∧\n      (∀ i g, 0 < w k i g ∧ w k i g ≤ C * (k + 9)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each agent must rank all goods strictly",
+      "id": "strict-ranking",
+      "lean_fragment": "      (∀ i, Function.Injective (w k i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the agents' rankings must be pairwise distinct",
+      "id": "distinct-rankings",
+      "lean_fragment": "      (∀ i j, i ≠ j → ∃ g h, w k i g < w k i h ∧ w k j h < w k j g) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the real weight matrix must have row rank $n$.",
+      "id": "real-full-row-rank",
+      "lean_fragment": "      ((fun i g => (w k i g : ℝ)) : Matrix (SurplusSixAgent k) (SurplusSixGood k) ℝ).rank =\n        Fintype.card (SurplusSixAgent k) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An allocation $A=(A_1,\\dots,A_n)$ is a complete labelled partition of the goods, with empty bundles allowed.",
+      "id": "complete-labelled-allocation",
+      "lean_fragment": "def surplusSixBundle {k : ℕ} (f : SurplusSixOwners k) (i : SurplusSixAgent k) :\n    Finset (SurplusSixGood k) :=\n  Finset.univ.filter fun g => f g = i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\mu_i^{(2)}(S)=\\max_{T\\subseteq S}\\min\\{v_i(T),v_i(S\\setminus T)\\}.",
+      "id": "pmms-benchmark",
+      "lean_fragment": "def surplusSixCutValue {k : ℕ} (w : SurplusSixWeights k) (f : SurplusSixOwners k)\n    (i j : SurplusSixAgent k) (cut : SurplusSixGood k → Bool) (side : Bool) : ℕ :=\n  surplusSixValue w i (((surplusSixBundle f i) ∪ (surplusSixBundle f j)).filter\n    fun g => cut g = side)\n\ndef surplusSixBenchmark {k : ℕ} (w : SurplusSixWeights k) (f : SurplusSixOwners k)\n    (i j : SurplusSixAgent k) : ℕ :=\n  (Finset.univ : Finset (SurplusSixGood k → Bool)).sup fun cut =>\n    min (surplusSixCutValue w f i j cut true) (surplusSixCutValue w f i j cut false)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The score of $A$ is the minimum of $\\min\\{1,v_i(A_i)/\\mu_i^{(2)}(A_i\\cup A_j)\\}$ over ordered pairs with positive benchmark, taking the minimum of an empty collection as $1$.",
+      "id": "allocation-score",
+      "lean_fragment": "def surplusSixPairScore {k : ℕ} (w : SurplusSixWeights k) (f : SurplusSixOwners k)\n    (i j : SurplusSixAgent k) : ℚ :=\n  if i = j ∨ surplusSixBenchmark w f i j = 0 then 1\n  else min 1 ((surplusSixValue w i (surplusSixBundle f i) : ℚ) /\n    surplusSixBenchmark w f i j)\n\ndef surplusSixAllocationScore {k : ℕ} (w : SurplusSixWeights k)\n    (f : SurplusSixOwners k) : ℚ :=\n  (Finset.univ : Finset (SurplusSixAgent k × SurplusSixAgent k)).inf'\n    ⟨(Sum.inl (0 : Fin 3), Sum.inl (0 : Fin 3)), Finset.mem_univ _⟩\n    fun p => surplusSixPairScore w f p.1 p.2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for which the optimal pairwise maximin share (PMMS) approximation factor is at most $\\frac{78}{79}$?",
+      "id": "optimal-factor-upper-bound",
+      "lean_fragment": "      (∀ f : SurplusSixOwners k, surplusSixAllocationScore (w k) f ≤ (78 : ℚ) / 79)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
+  "reading": {
+    "en": {
+      "contribution": "The registered target expresses the uniform weight bound, distinct strict rankings, full real row rank and the upper bound for every complete allocation. The fixed construction gives weights at each size and an allocation attaining the upper bound.",
+      "credit": "Haoyu Wu, Zhe Hou and Jin Song Dong posed the question. Paul Gölz gave the earlier three agent and nine good example with optimum 78 over 79. The fixed Trureturing construction reuses its last two rows and supplies the family for every size.",
+      "motivation": "The question asks whether a pairwise maximin share approximation bound of 78 over 79 can be achieved at every size with six more goods than agents, strict and distinct rankings, and full real row rank. Distinct positive integer weights already require the largest weight to grow at least linearly in the number of goods.",
+      "statement": "Can one give an explicit family of strictly positive integer additive valuation profiles, one for each integer $n\\ge 3$, on $n$ agents and $m=n+6$ indivisible goods, for which the optimal pairwise maximin share (PMMS) approximation factor is at most $\\frac{78}{79}$? The same family must cover $n=4$ and $n=5$. Each agent must rank all goods strictly, the agents' rankings must be pairwise distinct, and the real weight matrix must have row rank $n$. The maximum item weight must be $O(m)$ with a constant independent of $n$.",
+      "title": "A linear-weight pairwise maximin share barrier at surplus six with distinct strict rankings and full row rank"
+    },
+    "zh": {
+      "contribution": "登记命题表达统一的线性权重界、两两不同的严格排序、实满行秩以及对每个完整分配的分数上界。固定构造给出各规模的权重，并给出达到上界的分配。",
+      "credit": "Haoyu Wu、Zhe Hou 和 Jin Song Dong 提出此问。Paul Gölz 给出最优因子为七十九分之七十八的早期三人九物品反例。固定的 Trureturing 构造沿用反例的末两行，给出覆盖全部所求规模的实例族。",
+      "motivation": "本题问当物品比参与者多六件、各人的排序都严格且两两不同、权重矩阵实满行秩时，能否在每个规模把最优两两最大最小份额近似因子限制在七十九分之七十八以内。单行互不相同的正整数权重已经迫使最大权重至少按物品数线性增长。",
+      "statement": "能否给出一个严格正整数可加赋值的显式实例族，使得对于每个整数 $n\\ge 3$，相应实例恰有 $n$ 名参与者和 $m=n+6$ 件不可分物品，而且最优两两最大最小份额（PMMS）近似因子至多为 $\\frac{78}{79}$？同一实例族须覆盖 $n=4$ 和 $n=5$。每位参与者对全部物品的排序均为严格排序，任意两位参与者的排序不同，且权重矩阵在实数域上的行秩为 $n$。最大单件权重须为 $O(m)$，其中常数与 $n$ 无关。",
+      "title": "余量为六且严格排序各异、满行秩的线性权重两两最大最小份额上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-124109-F247-LinearWeightsWithDistinctRankingsAtSurplusSix",
+  "review_scope": {
+    "boundary_cases": "k=0、1、2 分别对应三、四、五人。完整分配允许空束，切分允许空侧。对角项与零基准项使用中性值 1。分数恰为 78/79 时满足非严格上界。",
+    "correspondence": {
+      "conclusion": "对该族中每个规模的每个完整分配，其分数至多为 78/79，等价于所问最优因子的上界。",
+      "correspondence": "使用 k=n−3 消除下界，分别以所有者原像和全域布尔函数表达分配与切分。矩阵秩和有理数分数与原题实数解释一致。外层存在式由固定的条目公式提供显式见证。",
+      "definitions": "模型采用正整数可加赋值、完整带标签分配、二分最大最小份额以及按有序对截断得出的分配分数。最优因子是完整分配上的最大分数。",
+      "hypotheses": "任意整数 n≥3，m=n+6。取同一个显式族和一个独立于 n 的正线性常数。每行严格、排序两两不同且权重矩阵实满行秩。",
+      "reviewer": "site-review-D24-Bok-G7S1jzeMGiOwhiSBDUhGqPKvNFhC4pP2fL4",
+      "scope": "静态审阅冻结登记修订 1、指定 arXiv 第一版、本地固定上游声明及适配件。第 6 节第 4 项首分支讨论增长余量，当前题号针对恰余六件的末分支。",
+      "source_statement": "Haoyu Wu、Zhe Hou 和 Jin Song Dong 的 arXiv:2612.14349v1，第 6 节第 4 个开放问题的末分支。PDF 第 7 页列出共同的排序及秩条件，第 8 页给出恰余六件、线性权重、78/79 上界和全部 n≥3，特地点名 n=4、5。 https://arxiv.org/pdf/2612.14349v1#page=7 https://arxiv.org/pdf/2612.14349v1#page=8"
+    },
+    "dependencies": "冻结 Target 导入 Mathlib。固定实现通过两种三人九物品的有限证明、从任意分配到两种原型的归约、实数行独立性和分数计算得到 surplus_six_family。适配选择 C=226 并读取该定理的全分配上界。 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L413-L435 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L756-L772",
+    "domains": "任意自然数 k 代表 n=k+3，物品数为 k+9。物品、参与者、所有者函数和切分空间有限。权重取正整数，矩阵秩在实数域，分数以有理数精确表示。",
+    "nonvacuity": "每个规模存在完整分配。固定权重在各规模满足全部见证条件，固定达到分配说明上界对该族确实取到。每行有 m 个互异正整数也给出最大权重至少为 m。",
+    "preparer": "site-publication-727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
+    "reviewer": "site-review-D24-Bok-G7S1jzeMGiOwhiSBDUhGqPKvNFhC4pP2fL4",
+    "source_sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410",
+    "target_digest": "6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haoyu Wu",
+      "Zhe Hou",
+      "Jin Song Dong"
+    ],
+    "locator": "Section 6, fourth open problem, final branch, PDF pages 7–8. The common ranking and rank conditions start on page 7. The surplus-six and score conditions are on page 8.",
+    "path": "README.md",
+    "prior_credit": "Wu, Hou and Dong posed this branch in the first arXiv version. Paul Gölz supplied the three-agent approximation counterexample, whose final two rows are reused. The fixed Trureturing theorem constructs the full family and proves its exact optimum.",
+    "revision": "727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
+    "sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410"
+  },
+  "source_digest": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410",
+  "sources": {
+    "README.md": {
+      "sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev SurplusSixAgent (k : ℕ) := Fin 3 ⊕ Fin k\nabbrev SurplusSixGood (k : ℕ) := Fin 9 ⊕ Fin k\nabbrev SurplusSixOwners (k : ℕ) := SurplusSixGood k → SurplusSixAgent k\nabbrev SurplusSixWeights (k : ℕ) := SurplusSixAgent k → SurplusSixGood k → ℕ\n\ndef surplusSixBundle {k : ℕ} (f : SurplusSixOwners k) (i : SurplusSixAgent k) :\n    Finset (SurplusSixGood k) :=\n  Finset.univ.filter fun g => f g = i\n\ndef surplusSixValue {k : ℕ} (w : SurplusSixWeights k) (i : SurplusSixAgent k)\n    (s : Finset (SurplusSixGood k)) : ℕ :=\n  ∑ g ∈ s, w i g\n\ndef surplusSixCutValue {k : ℕ} (w : SurplusSixWeights k) (f : SurplusSixOwners k)\n    (i j : SurplusSixAgent k) (cut : SurplusSixGood k → Bool) (side : Bool) : ℕ :=\n  surplusSixValue w i (((surplusSixBundle f i) ∪ (surplusSixBundle f j)).filter\n    fun g => cut g = side)\n\ndef surplusSixBenchmark {k : ℕ} (w : SurplusSixWeights k) (f : SurplusSixOwners k)\n    (i j : SurplusSixAgent k) : ℕ :=\n  (Finset.univ : Finset (SurplusSixGood k → Bool)).sup fun cut =>\n    min (surplusSixCutValue w f i j cut true) (surplusSixCutValue w f i j cut false)\n\ndef surplusSixPairScore {k : ℕ} (w : SurplusSixWeights k) (f : SurplusSixOwners k)\n    (i j : SurplusSixAgent k) : ℚ :=\n  if i = j ∨ surplusSixBenchmark w f i j = 0 then 1\n  else min 1 ((surplusSixValue w i (surplusSixBundle f i) : ℚ) /\n    surplusSixBenchmark w f i j)\n\ndef surplusSixAllocationScore {k : ℕ} (w : SurplusSixWeights k)\n    (f : SurplusSixOwners k) : ℚ :=\n  (Finset.univ : Finset (SurplusSixAgent k × SurplusSixAgent k)).inf'\n    ⟨(Sum.inl (0 : Fin 3), Sum.inl (0 : Fin 3)), Finset.mem_univ _⟩\n    fun p => surplusSixPairScore w f p.1 p.2\n\n/-- The surplus-six branch of Wu, Hou and Dong's fourth question in Section 6. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (w : (k : ℕ) → SurplusSixWeights k) (C : ℕ), 0 < C ∧\n    ∀ k : ℕ,\n      (Fintype.card (SurplusSixAgent k) = k + 3 ∧ Fintype.card (SurplusSixGood k) = k + 9) ∧\n      (∀ i g, 0 < w k i g ∧ w k i g ≤ C * (k + 9)) ∧\n      (∀ i, Function.Injective (w k i)) ∧\n      (∀ i j, i ≠ j → ∃ g h, w k i g < w k i h ∧ w k j h < w k j g) ∧\n      ((fun i g => (w k i g : ℝ)) : Matrix (SurplusSixAgent k) (SurplusSixGood k) ℝ).rank =\n        Fintype.card (SurplusSixAgent k) ∧\n      (∀ f : SurplusSixOwners k, surplusSixAllocationScore (w k) f ≤ (78 : ℚ) / 79)\n",
+    "state": "preparing",
+    "target_digest": "6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e"
+  },
+  "target_id": "proposition"
+}
