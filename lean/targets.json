@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-124109-F247-LinearWeightsWithDistinctRankingsAtSurplusSix",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e",
+      "source": {
+        "revision": "727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
+        "path": "README.md",
+        "sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, fourth open problem, final branch, PDF pages 7–8. The common ranking and rank conditions start on page 7. The surplus-six and score conditions are on page 8.",
+        "prior_credit": "Wu, Hou and Dong posed this branch in the first arXiv version. Paul Gölz supplied the three-agent approximation counterexample, whose final two rows are reused. The fixed Trureturing theorem constructs the full family and proves its exact optimum."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can one give an explicit family of strictly positive integer additive valuation profiles, one for each integer $n\\ge 3$, on $n$ agents and $m=n+6$ indivisible goods, for which the optimal pairwise maximin share (PMMS) approximation factor is at most $\\frac{78}{79}$? The same family must cover $n=4$ and $n=5$. Each agent must rank all goods strictly, the agents' rankings must be pairwise distinct, and the real weight matrix must have row rank $n$. The maximum item weight must be $O(m)$ with a constant independent of $n$.",
+          "title": "A linear-weight pairwise maximin share barrier at surplus six with distinct strict rankings and full row rank",
+          "value": "The problem asks whether the numerical obstruction from a small additive instance can persist with pairwise distinct strict rankings and full real row rank, while using weights of the lowest possible growth order for strict integer rankings."
+        },
+        "zh": {
+          "statement": "能否给出一个严格正整数可加赋值的显式实例族，使得对于每个整数 $n\\ge 3$，相应实例恰有 $n$ 名参与者和 $m=n+6$ 件不可分物品，而且最优两两最大最小份额（PMMS）近似因子至多为 $\\frac{78}{79}$？同一实例族须覆盖 $n=4$ 和 $n=5$。每位参与者对全部物品的排序均为严格排序，任意两位参与者的排序不同，且权重矩阵在实数域上的行秩为 $n$。最大单件权重须为 $O(m)$，其中常数与 $n$ 无关。",
+          "title": "余量为六且严格排序各异、满行秩的线性权重两两最大最小份额上界",
+          "value": "本题检验小规模可加实例中的近似障碍能否在排序严格且两两不同、权重矩阵满行秩的情形下延伸到任意所求规模，同时使权重达到严格整数排序所允许的最低增长阶。"
+        }
+      }
+    }
+  }
 }
