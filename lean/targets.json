@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e",
-      "source": {
-        "revision": "727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
-        "path": "README.md",
-        "sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410",
-        "authors": [
-          "Haoyu Wu",
-          "Zhe Hou",
-          "Jin Song Dong"
-        ],
-        "locator": "Section 6, fourth open problem, final branch, PDF pages 7–8. The common ranking and rank conditions start on page 7. The surplus-six and score conditions are on page 8.",
-        "prior_credit": "Wu, Hou and Dong posed this branch in the first arXiv version. Paul Gölz supplied the three-agent approximation counterexample, whose final two rows are reused. The fixed Trureturing theorem constructs the full family and proves its exact optimum."
-      },
       "reading": {
         "en": {
           "statement": "Can one give an explicit family of strictly positive integer additive valuation profiles, one for each integer $n\\ge 3$, on $n$ agents and $m=n+6$ indivisible goods, for which the optimal pairwise maximin share (PMMS) approximation factor is at most $\\frac{78}{79}$? The same family must cover $n=4$ and $n=5$. Each agent must rank all goods strictly, the agents' rankings must be pairwise distinct, and the real weight matrix must have row rank $n$. The maximum item weight must be $O(m)$ with a constant independent of $n$.",
@@ -37,7 +23,45 @@
           "title": "余量为六且严格排序各异、满行秩的线性权重两两最大最小份额上界",
           "value": "本题检验小规模可加实例中的近似障碍能否在排序严格且两两不同、权重矩阵满行秩的情形下延伸到任意所求规模，同时使权重达到严格整数排序所允许的最低增长阶。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k=0、1、2 分别对应三、四、五人。完整分配允许空束，切分允许空侧。对角项与零基准项使用中性值 1。分数恰为 78/79 时满足非严格上界。",
+        "correspondence": {
+          "conclusion": "对该族中每个规模的每个完整分配，其分数至多为 78/79，等价于所问最优因子的上界。",
+          "correspondence": "使用 k=n−3 消除下界，分别以所有者原像和全域布尔函数表达分配与切分。矩阵秩和有理数分数与原题实数解释一致。外层存在式由固定的条目公式提供显式见证。",
+          "definitions": "模型采用正整数可加赋值、完整带标签分配、二分最大最小份额以及按有序对截断得出的分配分数。最优因子是完整分配上的最大分数。",
+          "hypotheses": "任意整数 n≥3，m=n+6。取同一个显式族和一个独立于 n 的正线性常数。每行严格、排序两两不同且权重矩阵实满行秩。",
+          "reviewer": "site-review-D24-Bok-G7S1jzeMGiOwhiSBDUhGqPKvNFhC4pP2fL4",
+          "scope": "静态审阅冻结登记修订 1、指定 arXiv 第一版、本地固定上游声明及适配件。第 6 节第 4 项首分支讨论增长余量，当前题号针对恰余六件的末分支。",
+          "source_statement": "Haoyu Wu、Zhe Hou 和 Jin Song Dong 的 arXiv:2612.14349v1，第 6 节第 4 个开放问题的末分支。PDF 第 7 页列出共同的排序及秩条件，第 8 页给出恰余六件、线性权重、78/79 上界和全部 n≥3，特地点名 n=4、5。 https://arxiv.org/pdf/2612.14349v1#page=7 https://arxiv.org/pdf/2612.14349v1#page=8"
+        },
+        "dependencies": "冻结 Target 导入 Mathlib。固定实现通过两种三人九物品的有限证明、从任意分配到两种原型的归约、实数行独立性和分数计算得到 surplus_six_family。适配选择 C=226 并读取该定理的全分配上界。 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L413-L435 https://github.com/the-omega-institute/trureturing/blob/e8bd6db8a211dcdeabcfcf3273bb7386c014808d/D5/S3/Combinatorics/FairDivision/PMMSSurplusSix.lean#L756-L772",
+        "domains": "任意自然数 k 代表 n=k+3，物品数为 k+9。物品、参与者、所有者函数和切分空间有限。权重取正整数，矩阵秩在实数域，分数以有理数精确表示。",
+        "evidence": {
+          "audit_sha256": "9f4caba96b95f50bb2fab8ec1754c1144c970c46e63439830a2b35a0d64fa935",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e46efa0273ae4759a90be7e245e1256d26bff91ef0717fa886b94cad13b3c2d5"
+        },
+        "nonvacuity": "每个规模存在完整分配。固定权重在各规模满足全部见证条件，固定达到分配说明上界对该族确实取到。每行有 m 个互异正整数也给出最大权重至少为 m。",
+        "preparer": "site-publication-727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
+        "reviewer": "site-review-D24-Bok-G7S1jzeMGiOwhiSBDUhGqPKvNFhC4pP2fL4",
+        "source_sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410",
+        "target_digest": "6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e"
+      },
+      "source": {
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "Section 6, fourth open problem, final branch, PDF pages 7–8. The common ranking and rank conditions start on page 7. The surplus-six and score conditions are on page 8.",
+        "path": "README.md",
+        "prior_credit": "Wu, Hou and Dong posed this branch in the first arXiv version. Paul Gölz supplied the three-agent approximation counterexample, whose final two rows are reused. The fixed Trureturing theorem constructs the full family and proves its exact optimum.",
+        "revision": "727ce5c2f8b4f836946a12e6f2cf52eff5772fec",
+        "sha256": "c4a56e3767175d50f6ed9773e83423714e026144c75417c33a4fbd11ae425410"
+      },
+      "state": "ready",
+      "target_digest": "6845805f5fbed95cfb207777961569eac63e6aa6c17983e19c8c8151bf5f073e"
     }
   }
 }
